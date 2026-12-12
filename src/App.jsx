@@ -320,13 +320,6 @@ function Header() {
               </a>
             ))}
             <a
-              href="#contact"
-              className="mobile-contact"
-              onClick={() => setMenuOpen(false)}
-            >
-              Contact us
-            </a>
-            <a
               href="#booking"
               className="button button-primary mobile-book"
               onClick={() => setMenuOpen(false)}
@@ -1002,111 +995,6 @@ function Booking({ service, onServiceChange }) {
   );
 }
 
-function Contact() {
-  const [mapCity, setMapCity] = useState('Ibadan');
-  return (
-    <section className="section contact-section" id="contact">
-      <div className="wrap">
-        <div className="section-heading flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <span className="eyebrow">WE’RE CLOSER THAN YOU THINK</span>
-            <h2>
-              Good care starts
-              <br />
-              with a hello.
-            </h2>
-          </div>
-          <p>
-            Have a question before your first visit? We’re happy to help you
-            find your next step.
-          </p>
-        </div>
-        <div className="contact-grid grid gap-8 lg:grid-cols-2">
-          <div className="contact-details">
-            <a href="tel:+2349033764645" className="contact-row">
-              <span className="contact-icon">
-                <Icon name="phone" size={22} />
-              </span>
-              <span>
-                <small>GIVE US A CALL</small>
-                <strong>+234 903 376 4645</strong>
-              </span>
-              <Icon name="diagonal" size={18} />
-            </a>
-            <a href="mailto:HeimricReverie@gmail.com" className="contact-row">
-              <span className="contact-icon">
-                <Icon name="mail" size={22} />
-              </span>
-              <span>
-                <small>DROP US A NOTE</small>
-                <strong>HeimricReverie@gmail.com</strong>
-              </span>
-              <Icon name="diagonal" size={18} />
-            </a>
-            <div className="contact-row">
-              <span className="contact-icon">
-                <Icon name="pin" size={22} />
-              </span>
-              <span>
-                <small>FIND US IN</small>
-                <strong>Ibadan & Lagos</strong>
-                <p>
-                  <a
-                    href={directChat}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Chat with us on WhatsApp
-                  </a>{' '}
-                  to confirm appointment availability.
-                </p>
-              </span>
-            </div>
-            <div className="contact-row">
-              <span className="contact-icon">
-                <Icon name="video" size={22} />
-              </span>
-              <span>
-                <small>ONLINE CARE</small>
-                <strong>Telerehabilitation</strong>
-                <p>
-                  Online consultations from your location. Contact us to confirm
-                  suitability and appointment availability.
-                </p>
-              </span>
-            </div>
-          </div>
-          <div className="map-panel">
-            <div className="map-city-picker" role="group" aria-label="Choose map city">
-              {['Ibadan', 'Lagos'].map((city) => (
-                <button
-                  key={city}
-                  type="button"
-                  aria-label={`Show ${city} map`}
-                  aria-pressed={mapCity === city}
-                  onClick={() => setMapCity(city)}
-                >
-                  {city}
-                </button>
-              ))}
-            </div>
-            <iframe
-              title={`Map of ${mapCity}, Nigeria — city area, not the exact clinic address`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              src={`https://maps.google.com/maps?q=${mapCity}&t=&z=12&ie=UTF8&iwloc=&output=embed`}
-            />
-            <span className="map-note">
-              <Icon name="pin" size={16} />
-              {mapCity} · Home visits by appointment
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Footer() {
   const footerLinks = [
     ['Our services', 'services'],
@@ -1207,7 +1095,6 @@ const sectionNames = {
   'patient-portal': 'Patient portal',
   testimonials: 'Patient experiences',
   booking: 'Book a visit',
-  contact: 'Contact us',
 };
 
 export default function App() {
@@ -1296,7 +1183,6 @@ export default function App() {
         <Testimonials />
         <PatientPortal />
         <Booking service={service} onServiceChange={setService} />
-        <Contact />
       </main>
       <Footer />
     </div>
