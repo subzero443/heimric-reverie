@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="gold">
+<html lang="en" data-theme="sage">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#221e1f" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Heimric Reverie Physioyard offers home-based physiotherapy in Ibadan and Lagos, plus online telerehabilitation. Helping you move better, recover smarter."
@@ -25,12 +25,12 @@
     <script>
       try {
         const themeColors = {
+          sage: '#ffffff',
           gold: '#221e1f',
           blue: '#f8fbff',
-          sage: '#f7fbf8',
           midnight: '#0d192b',
         };
-        const savedTheme = localStorage.getItem('heimric-theme-v2');
+        const savedTheme = localStorage.getItem('heimric-theme-v3');
         if (Object.hasOwn(themeColors, savedTheme)) {
           document.documentElement.dataset.theme = savedTheme;
           document.querySelector('meta[name="theme-color"]').content =

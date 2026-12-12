@@ -19,6 +19,13 @@ const teleServiceName = 'Telerehabilitation';
 const directChat = `${whatsapp}?text=${encodeURIComponent(`Hello ${clinicName}, I would like to book a physiotherapy appointment.\nPlease confirm availability.`)}`;
 const themes = [
   {
+    id: 'sage',
+    name: 'Heimric Green',
+    note: 'Crisp white & green',
+    colour: '#16803c',
+    themeColor: '#ffffff',
+  },
+  {
     id: 'gold',
     name: 'Heimric Gold',
     note: 'Signature gold & charcoal',
