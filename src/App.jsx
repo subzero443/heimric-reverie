@@ -1101,11 +1101,19 @@ function Contact() {
 }
 
 function Footer() {
+  const footerLinks = [
+    ['Our services', 'services'],
+    ['About us', 'about'],
+    ['Exercises', 'exercise-library'],
+    ['FAQs', 'faq'],
+    ['Patient portal', 'patient-portal'],
+    ['Book a visit', 'booking'],
+  ];
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-top flex flex-col justify-between gap-7 md:flex-row md:items-center">
-          <div>
+          <div className="footer-brand-block">
             <Brand footer />
             <p>{clinicTagline}</p>
           </div>
@@ -1116,12 +1124,64 @@ function Footer() {
             </span>
           </a>
         </div>
-        <div className="footer-bottom flex flex-col justify-between gap-4 sm:flex-row">
+
+        <div className="footer-contact-grid" aria-label="Direct contact details">
+          <a href="tel:+2349033764645" className="footer-contact-card">
+            <span className="footer-contact-icon">
+              <Icon name="phone" size={18} />
+            </span>
+            <span className="footer-contact-meta">
+              <small>CALL US</small>
+              <strong>+234 903 376 4645</strong>
+            </span>
+            <Icon name="diagonal" size={15} className="footer-contact-arrow" />
+          </a>
+
+          <a
+            href="mailto:HeimricReverie@gmail.com"
+            className="footer-contact-card"
+          >
+            <span className="footer-contact-icon">
+              <Icon name="mail" size={18} />
+            </span>
+            <span className="footer-contact-meta">
+              <small>EMAIL US</small>
+              <strong>HeimricReverie@gmail.com</strong>
+            </span>
+            <Icon name="diagonal" size={15} className="footer-contact-arrow" />
+          </a>
+
+          <a
+            href={directChat}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-contact-card"
+          >
+            <span className="footer-contact-icon">
+              <Icon name="chat" size={18} />
+            </span>
+            <span className="footer-contact-meta">
+              <small>WHATSAPP · IBADAN, LAGOS & ONLINE</small>
+              <strong>Chat with our clinic</strong>
+            </span>
+            <Icon name="diagonal" size={15} className="footer-contact-arrow" />
+          </a>
+        </div>
+
+        <nav className="footer-nav" aria-label="Footer navigation">
+          {footerLinks.map(([label, id]) => (
+            <a key={id} href={`#${id}`}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="footer-bottom flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {clinicName}.
           </p>
           <span>Made for movement. Built around you.</span>
-          <a href="#home">
+          <a href="#home" className="footer-top-link">
             Back to top <Icon name="arrow" size={14} className="-rotate-90" />
           </a>
         </div>
