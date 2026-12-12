@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BrandMark, Icon } from './Icons.jsx';
-import Entrance from './Entrance.jsx';
 import FAQs from './FAQs.jsx';
 import ExerciseLibrary from './ExerciseLibrary.jsx';
 import PatientPortal from './PatientPortal.jsx';
@@ -1145,7 +1144,6 @@ const sectionNames = {
 };
 
 export default function App() {
-  const [initialLoading, setInitialLoading] = useState(true);
   const [service, setService] = useState(homeServiceName);
   const sectionAnimation = useRef(null);
 
@@ -1170,7 +1168,7 @@ export default function App() {
     }
   }, []);
 
-  const revealInitialSection = useCallback(() => {
+  useEffect(() => {
     const id = window.location.hash.slice(1);
     if (sectionNames[id]) {
       document.getElementById(id)?.scrollIntoView({
@@ -1178,10 +1176,6 @@ export default function App() {
         block: 'start',
       });
     }
-  }, []);
-
-  const finishEntrance = useCallback(() => {
-    setInitialLoading(false);
   }, []);
 
   function navigateSection(event) {
@@ -1213,40 +1207,31 @@ export default function App() {
   useEffect(() => () => sectionAnimation.current?.cancel(), []);
 
   return (
-    <>
-      {initialLoading && (
-        <Entrance
-          onCovered={revealInitialSection}
-          onComplete={finishEntrance}
-        />
-      )}
-      <div
-        className={`site-shell ${initialLoading ? '' : 'is-ready'}`}
-        inert={initialLoading ? true : undefined}
-        onClick={navigateSection}
-      >
-        <div className="page-backdrop" aria-hidden="true">
-          <div className="page-pattern" />
-        </div>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main" tabIndex={-1}>
-          <Hero onSelect={setService} />
-          <Benefits />
-          <Services onSelect={setService} />
-          <About />
-          <Process />
-          <FAQs chatUrl={directChat} />
-          <ExerciseLibrary />
-          <Testimonials />
-          <PatientPortal />
-          <Booking service={service} onServiceChange={setService} />
-          <Contact />
-        </main>
-        <Footer />
+    <div
+      className="site-shell is-ready"
+      onClick={navigateSection}
+    >
+      <div className="page-backdrop" aria-hidden="true">
+        <div className="page-pattern" />
       </div>
-    </>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Hero onSelect={setService} />
+        <Benefits />
+        <Services onSelect={setService} />
+        <About />
+        <Process />
+        <FAQs chatUrl={directChat} />
+        <ExerciseLibrary />
+        <Testimonials />
+        <PatientPortal />
+        <Booking service={service} onServiceChange={setService} />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }

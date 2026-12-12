@@ -143,9 +143,6 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
-body:has(.entrance) {
-  overflow: hidden;
-}
 .site-shell {
   position: relative;
   isolation: isolate;
@@ -1620,173 +1617,6 @@ a.contact-row:hover > svg:last-child {
   gap: 10px;
   color: #e6efff;
 }
-.entrance {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  background: #221e1f;
-  color: #e3c567;
-  opacity: 1;
-  transition:
-    opacity var(--entrance-fade, 450ms) ease,
-    visibility var(--entrance-fade, 450ms);
-}
-.entrance-pattern {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 0;
-  width: clamp(620px, 110vmax, 1350px);
-  aspect-ratio: 1;
-  pointer-events: none;
-  /* Center the square pattern to exclude the supplied screenshot's black borders. */
-  background-position: center;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
-  filter: grayscale(1) invert(1) sepia(0.9) saturate(0.85) blur(0.6px);
-  mix-blend-mode: screen;
-  opacity: 0.18;
-  mask-image: radial-gradient(
-    ellipse closest-side,
-    #0005 12%,
-    #000b 43%,
-    #000 62%,
-    transparent 100%
-  );
-  transform: translate(-50%, -50%) rotate(-7deg) scale(1);
-}
-.entrance[data-ready='true'] .entrance-pattern {
-  animation: entrance-pattern-arrive 1200ms ease-out both;
-}
-@keyframes entrance-pattern-arrive {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(-7deg) scale(1.08);
-  }
-  to {
-    opacity: 0.18;
-    transform: translate(-50%, -50%) rotate(-7deg) scale(1);
-  }
-}
-.entrance::before,
-.entrance::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  width: min(72vw, 620px);
-  aspect-ratio: 1;
-  border: 1px solid #dfc16d14;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.entrance::after {
-  width: min(92vw, 790px);
-}
-.entrance-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  padding: 24px;
-}
-.entrance-artwork {
-  width: min(660px, 105vw);
-  aspect-ratio: 3 / 2;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.entrance-logo {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: scale(1.18);
-  mix-blend-mode: lighten;
-  mask-image: radial-gradient(ellipse, #000 55%, transparent 78%);
-}
-.entrance[data-ready='true'] .entrance-artwork {
-  animation: gold-logo-arrive 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.entrance-name {
-  position: relative;
-  z-index: 2;
-  color: #e3c567;
-  font-size: clamp(12px, 3.5vw, 16px);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 12px;
-}
-.entrance-caption {
-  position: relative;
-  z-index: 2;
-  color: #ddc98e;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-top: 0;
-}
-.entrance-track {
-  height: 2px;
-  width: 150px;
-  margin: 26px auto 0;
-  overflow: hidden;
-  background: #e3c56726;
-  border-radius: 5px;
-}
-.entrance-track > span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #b89b47, #f3dc8d);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-.entrance[data-ready='true'] .entrance-track > span {
-  animation: loading-line var(--entrance-hold, 1650ms) ease-in-out both;
-}
-.entrance-foot {
-  position: absolute;
-  z-index: 2;
-  bottom: 35px;
-  color: #a69a7d;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-}
-.entrance-leaving {
-  opacity: 0;
-  visibility: hidden;
-}
-.entrance-fallback {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  --on-accent: #221e1f;
-  --brand-line: #f3dc8d;
-}
-.entrance-fallback > svg {
-  width: 55px;
-  margin-bottom: 10px;
-}
-.entrance-fallback > strong {
-  font:
-    500 clamp(2rem, 6vw, 3.3rem) / 1.2 Georgia,
-    serif;
-  letter-spacing: 0.2em;
-}
-.entrance-fallback > span {
-  font:
-    400 14px/1.2 Georgia,
-    serif;
-  letter-spacing: 0.5em;
-}
 main > section[tabindex='-1']:focus {
   outline: none;
 }
@@ -1804,24 +1634,6 @@ main > section[tabindex='-1']:focus {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-@keyframes gold-logo-arrive {
-  from {
-    opacity: 0;
-    transform: scale(0.92) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-@keyframes loading-line {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -2346,9 +2158,6 @@ main > section[tabindex='-1']:focus {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .entrance-track > span {
-    transform: scaleX(1);
   }
 }
 .hero-copy > .eyebrow {

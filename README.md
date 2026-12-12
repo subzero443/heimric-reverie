@@ -45,7 +45,7 @@ npm test         # Browser smoke checks (requires installed Google Chrome)
 
 ## Editing
 
-- `src/App.jsx`: sections, theme picker, loading animation, and appointment form.
+- `src/App.jsx`: sections, theme picker, and appointment form.
 - `src/FAQs.jsx`: the ten clinic-supplied questions and answers, shown in accessible expandable rows.
 - `src/ExerciseLibrary.jsx` and `shared/exercises.mjs`: category filters, ten local AI-generated exercise photos, written instructions, safety guidance and provider source links.
 - `src/PatientPortal.jsx`: browser-only health report form, exercise guides, practice timer, check-ins and progress chart.
@@ -56,8 +56,7 @@ npm test         # Browser smoke checks (requires installed Google Chrome)
 - `docs/hosting-render.md` and `render.yaml`: static hosting configuration.
 - `docs/exercise-library.md`: provider guidance, video attribution and content review notes.
 - `docs/exercise-photos.md`: the ten exercise photo assets and generation prompts.
-- `src/Entrance.jsx`: gold logo entrance with a softly revealed physiotherapy-pattern shadow for the initial page load.
-- `public/images/entrance-physiotherapy-pattern.jpg`: user-supplied physiotherapy pattern, centered to hide screenshot borders and blended into a faint gold watermark behind the entrance logo and across the main website background.
+- `public/images/entrance-physiotherapy-pattern.jpg`: user-supplied physiotherapy pattern, centered to hide screenshot borders and blended into a faint gold watermark across the main website background.
 - `src/branding.js` and `shared/clinic.mjs`: clinic name, consultation fees, shared logo URL, and theme preference settings.
 - `public/images/home-based-physiotherapy.jpg`: featured photo of physiotherapy during a home visit, showing treatment in a patient's living room.
 - `public/images/telerehabilitation.jpg`: photo of a patient following physiotherapy guidance over a video call.
@@ -74,7 +73,7 @@ npm test         # Browser smoke checks (requires installed Google Chrome)
 - `script.js`: React entry point.
 - `index.html`: page metadata and saved-theme initialization.
 
-The theme selector stores only the selected theme in browser local storage. The refreshed design starts with Heimric Gold and saves subsequent choices under a new preference key. The gold Heimric Reverie logo appears on a charcoal entrance with the supplied physiotherapy pattern as a softly revealed gold shadow only when the page first loads. The pattern is decorative and shares the reduced-motion setting and entrance fade. Internal section links (including Home, About us, Our services, and Our process) immediately scroll to and focus the selected section with a 260 ms fade and slide reveal. Browser Back and Forward also work without replaying the logo. The initial entrance is shortened and the section reveal is skipped for visitors who prefer reduced motion. Theme changes do not replay the entrance. If the logo cannot load, a branded text fallback appears.
+The theme selector stores only the selected theme in browser local storage. The refreshed design starts with Heimric Gold and saves subsequent choices under a new preference key. The main website opens directly without an initial loading entrance overlay. Internal section links (including Home, About us, Our services, and Our process) immediately scroll to and focus the selected section with a 260 ms fade and slide reveal. Browser Back and Forward also work directly. The section reveal is skipped for visitors who prefer reduced motion. If the header or footer logo cannot load, a branded text fallback appears.
 
 Appointments are requests, confirmed by the clinic's reply. The public WhatsApp form validates the preferred date and opens a prepared message; the visitor sends it themselves. If the new tab is blocked, a direct WhatsApp link appears below the form. Home visits are arranged through this same WhatsApp flow.
 
