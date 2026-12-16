@@ -294,11 +294,11 @@ function Header() {
   ];
   return (
     <>
-      <div className="topbar">
+            <div className="topbar">
         <div className="wrap flex items-center justify-between gap-4">
           <span className="flex items-center gap-2">
             <Icon name="pin" size={13} />
-            Ibadan & Lagos · Online care
+            Ibadan, Lagos & Osogbo · Online care
           </span>
           <a href="tel:+2349033764645" className="flex items-center gap-2">
             <Icon name="phone" size={13} />
@@ -355,9 +355,9 @@ function Hero({ onSelect }) {
   return (
     <section className="hero" id="home">
       <div className="wrap hero-grid">
-        <div className="hero-copy">
+                <div className="hero-copy">
           <span className="eyebrow">
-            <span className="status-dot" />HOME VISITS IN IBADAN & LAGOS
+            <span className="status-dot" />HOME VISITS IN IBADAN, LAGOS & OSOGBO
           </span>
           <h1>
             Move better.
@@ -366,8 +366,8 @@ function Hero({ onSelect }) {
             <br />
             <span className="hero-highlight">Live fully.</span>
           </h1>
-          <p className="hero-description">
-            Personalised physiotherapy at home in Ibadan and Lagos, with online
+                    <p className="hero-description">
+            Personalised physiotherapy at home in Ibadan, Lagos and Osogbo, with online
             consultations through telerehabilitation. Care built around{' '}
             <strong>you and your everyday.</strong>
           </p>
@@ -398,9 +398,9 @@ function Hero({ onSelect }) {
               <strong>Every step of the way.</strong>
             </span>
             <span className="assurance-divider" />
-            <span className="assurance-location">
+                        <span className="assurance-location">
               <Icon name="pin" size={17} />
-              Ibadan & Lagos
+              Ibadan, Lagos & Osogbo
             </span>
           </div>
         </div>
@@ -524,9 +524,9 @@ function Services({ onSelect }) {
                 <span className="service-label">{service.label}</span>
                 <h3>{service.name}</h3>
                 <p>{service.description}</p>
-                {service.featured && (
+                                {service.featured && (
                   <p className="service-home-note">
-                    Home visits in Ibadan and Lagos. Request a date and we’ll confirm
+                    Home visits in Ibadan, Lagos and Osogbo. Request a date and we’ll confirm
                     availability.
                   </p>
                 )}
@@ -743,13 +743,13 @@ function Booking({ service, onServiceChange }) {
       <div className="wrap booking-grid grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
         <div className="booking-copy">
           <span className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
-          <h2>
+                    <h2>
             Let’s get you
             <br />
             moving again.
           </h2>
           <p>
-            Request a home visit in Ibadan or Lagos, or choose telerehabilitation
+            Request a home visit in Ibadan, Lagos or Osogbo, or choose telerehabilitation
             for an online consultation. Share your preferences and we’ll confirm
             availability and the next steps.
           </p>
@@ -873,11 +873,12 @@ function Booking({ service, onServiceChange }) {
                   maxLength={120}
                   required
                 />
-              ) : (
+                            ) : (
                 <select id="appointment-location" name="location" required defaultValue="">
                   <option value="" disabled>Choose a city</option>
                   <option>Ibadan</option>
                   <option>Lagos</option>
+                  <option>Osogbo</option>
                 </select>
               )}
             </div>
@@ -1046,7 +1047,7 @@ function Footer() {
             <Icon name="diagonal" size={15} className="footer-contact-arrow" />
           </a>
 
-          <a
+                    <a
             href={directChat}
             target="_blank"
             rel="noopener noreferrer"
@@ -1056,7 +1057,7 @@ function Footer() {
               <Icon name="chat" size={18} />
             </span>
             <span className="footer-contact-meta">
-              <small>WHATSAPP · IBADAN, LAGOS & ONLINE</small>
+              <small>WHATSAPP · IBADAN, LAGOS, OSOGBO & ONLINE</small>
               <strong>Chat with our clinic</strong>
             </span>
             <Icon name="diagonal" size={15} className="footer-contact-arrow" />
