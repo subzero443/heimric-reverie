@@ -334,17 +334,7 @@ function Header({ activeSection }) {
 function Hero({ onSelect }) {
   return (
     <section className="hero" id="home">
-      <div className="hero-backdrop" aria-hidden="true">
-        <img
-          className="hero-photo"
-          src={`${import.meta.env.BASE_URL}images/back-pain-treatment.jpg`}
-          alt=""
-          width="960"
-          height="720"
-          fetchPriority="high"
-          decoding="async"
-        />
-      </div>
+      <div className="hero-vignette" aria-hidden="true" />
       <div className="wrap hero-stage">
         <div className="hero-main">
           <div className="hero-copy">
@@ -1161,7 +1151,16 @@ export default function App() {
       onClick={navigateSection}
     >
       <div className="page-backdrop" aria-hidden="true">
-        <div className="page-pattern" />
+        <img
+          className="page-bg-photo"
+          src={`${import.meta.env.BASE_URL}images/back-pain-treatment.jpg`}
+          alt=""
+          width="960"
+          height="720"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div className="page-bg-monogram">HR.</div>
       </div>
       <a href="#main" className="skip-link">
         Skip to content
