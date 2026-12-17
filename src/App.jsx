@@ -8,31 +8,13 @@ import {
   clinicName,
   clinicTagline,
   consultationFees,
-  defaultTheme,
   logoUrl,
-  themeStorageKey,
 } from './branding.js';
 
 const whatsapp = 'https://wa.me/2349033764645';
 const homeServiceName = 'Home-Based Physiotherapy';
 const teleServiceName = 'Telerehabilitation';
 const directChat = `${whatsapp}?text=${encodeURIComponent(`Hello ${clinicName}, I would like to book a physiotherapy appointment.\nPlease confirm availability.`)}`;
-const themes = [
-  {
-    id: 'sage',
-    name: 'Heimric Green',
-    note: 'Crisp white & green',
-    colour: '#16803c',
-    themeColor: '#ffffff',
-  },
-  {
-    id: 'gold',
-    name: 'Heimric Gold',
-    note: 'Signature gold & charcoal',
-    colour: '#dfbf66',
-    themeColor: '#221e1f',
-  },
-];
 const services = [
   {
     name: homeServiceName,
@@ -180,87 +162,6 @@ function Brand({ footer = false }) {
   );
 }
 
-function ThemePicker() {
-  const [theme, setTheme] = useState(
-    document.documentElement.dataset.theme || defaultTheme,
-  );
-  const [open, setOpen] = useState(false);
-  const container = useRef(null);
-  const toggle = useRef(null);
-  useEffect(() => {
-    const outside = (event) => {
-      if (!container.current?.contains(event.target)) setOpen(false);
-    };
-    const escape = (event) => {
-      if (event.key === 'Escape' && open) {
-        setOpen(false);
-        toggle.current?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('keydown', escape);
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('keydown', escape);
-    };
-  }, [open]);
-  function choose(value) {
-    document.documentElement.dataset.theme = value;
-    document.querySelector('meta[name="theme-color"]').content = themes.find(
-      (option) => option.id === value,
-    ).themeColor;
-    setTheme(value);
-    try {
-      localStorage.setItem(themeStorageKey, value);
-    } catch {
-      /* Theme still works when storage is unavailable. */
-    }
-  }
-  return (
-    <div className="theme-picker" ref={container}>
-      <button
-        ref={toggle}
-        className="theme-toggle"
-        type="button"
-        aria-label="Choose colour theme"
-        aria-expanded={open}
-        aria-controls="theme-options"
-        onClick={() => setOpen(!open)}
-      >
-        <Icon name="palette" />
-        <span>Theme</span>
-        <Icon name="down" size={13} />
-      </button>
-      {open && (
-        <fieldset id="theme-options" className="theme-options">
-          <legend className="sr-only">Choose a colour theme</legend>
-          <p className="theme-heading">A little change of scenery</p>
-          {themes.map((option) => (
-            <label className="theme-option" key={option.id}>
-              <input
-                type="radio"
-                name="theme"
-                value={option.id}
-                checked={theme === option.id}
-                onChange={() => choose(option.id)}
-              />
-              <span
-                className="theme-swatch"
-                style={{ background: option.colour }}
-              />
-              <span>
-                <strong>{option.name}</strong>
-                <small>{option.note}</small>
-              </span>
-              {theme === option.id && <Icon name="check" size={17} />}
-            </label>
-          ))}
-        </fieldset>
-      )}
-    </div>
-  );
-}
-
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef(null);
@@ -329,7 +230,6 @@ function Header() {
           </nav>
           <div className="nav-actions">
             <a href="#patient-portal" className="patient-nav-link" aria-label="Patient portal" title="Patient portal" onClick={() => setMenuOpen(false)}><Icon name="medical" size={18} /><span>Patient portal</span></a>
-            <ThemePicker />
             <a href="#booking" className="button button-primary desktop-book">
               Book a visit <Icon name="arrow" size={16} />
             </a>

@@ -658,88 +658,6 @@ p {
 .nav-links .mobile-book {
   display: none;
 }
-.theme-picker {
-  position: relative;
-}
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 42px;
-  min-width: 38px;
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-.theme-toggle:hover,
-.theme-toggle[aria-expanded='true'] {
-  color: var(--accent);
-}
-.theme-options {
-  position: absolute;
-  top: calc(100% + 14px);
-  right: 0;
-  width: 256px;
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  background: var(--page);
-  box-shadow: var(--shadow);
-  border-radius: 20px;
-  animation: fade-up 0.18s ease-out;
-}
-.theme-heading {
-  font-size: 11px;
-  padding: 5px 9px 10px;
-}
-.theme-option {
-  display: flex;
-  align-items: center;
-  position: relative;
-  gap: 11px;
-  padding: 11px 10px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-.theme-option:hover,
-.theme-option:has(input:checked) {
-  background: var(--soft);
-}
-.theme-option:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-}
-.theme-option input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-.theme-swatch {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid #ffffff50;
-}
-.theme-option strong {
-  display: block;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.theme-option small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 3px;
-}
-.theme-option > svg {
-  margin-left: auto;
-  color: var(--accent);
-}
 .hero {
   overflow: hidden;
   background: var(--surface);
@@ -1949,21 +1867,6 @@ main > section[tabindex='-1']:focus {
   }
   .nav-actions {
     gap: 10px;
-  }
-  .theme-toggle {
-    gap: 5px;
-  }
-  .theme-toggle > span,
-  .theme-toggle > svg:last-child {
-    display: none;
-  }
-  .theme-toggle > svg:first-child {
-    width: 21px;
-    height: 21px;
-  }
-  .theme-options {
-    right: -48px;
-    top: calc(100% + 15px);
   }
   .nav-links {
     padding-inline: 20px;
