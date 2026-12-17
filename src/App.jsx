@@ -132,9 +132,26 @@ const services = [
 
 function Brand({ footer = false }) {
   const [failed, setFailed] = useState(false);
+  if (!footer) {
+    return (
+      <a
+        className="brand brand-header"
+        href="#home"
+        aria-label={`${clinicName} home`}
+      >
+        <span className="brand-emblem">
+          <BrandMark />
+        </span>
+        <span className="brand-title">
+          <strong>Heimric Reverie</strong>
+          <small>Physioyard</small>
+        </span>
+      </a>
+    );
+  }
   return (
     <a
-      className={`brand ${footer ? 'brand-footer' : ''}`}
+      className="brand brand-footer"
       href="#home"
       aria-label={`${clinicName} home`}
     >
@@ -151,9 +168,9 @@ function Brand({ footer = false }) {
             alt={clinicName}
             width="1536"
             height="1024"
-            loading={footer ? 'lazy' : 'eager'}
+            loading="lazy"
             decoding="async"
-            fetchPriority={footer ? 'auto' : 'high'}
+            fetchPriority="auto"
             onError={() => setFailed(true)}
           />
           <span className="brand-name-extension">Physioyard</span>
@@ -164,12 +181,12 @@ function Brand({ footer = false }) {
 }
 
 const navLinks = [
-  ['Home', 'home', 'home'],
   ['About us', 'about', 'heart'],
-  ['Our services', 'services', 'movement'],
-  ['Our process', 'process', 'shield'],
+  ['Services', 'services', 'movement'],
+  ['Process', 'process', 'shield'],
   ['Exercises', 'exercise-library', 'clock'],
   ['FAQs', 'faq', 'chat'],
+  ['Patient portal', 'patient-portal', 'medical'],
 ];
 
 function Header({ activeSection }) {
@@ -182,7 +199,7 @@ function Header({ activeSection }) {
   const linkRefs = useRef({});
   const toggle = useRef(null);
 
-  const highlightId = hoveredId ?? activeSection;
+  const highlightId = hoveredId ?? (activeSection === 'home' ? null : activeSection);
 
   const measureIndicator = useCallback(() => {
     const navEl = navRef.current;
@@ -221,7 +238,7 @@ function Header({ activeSection }) {
   }, [measureIndicator]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -255,27 +272,14 @@ function Header({ activeSection }) {
   }, [menuOpen]);
 
   return (
-    <>
-      <div className="topbar">
-        <div className="wrap topbar-inner">
-          <span className="topbar-item">
-            <span className="topbar-dot" aria-hidden="true" />
-            <Icon name="pin" size={13} />
-            <span>Ibadan, Lagos & Osogbo · Online care</span>
-          </span>
-          <a href="tel:+2349033764645" className="topbar-link">
-            <Icon name="phone" size={13} />
-            <span>+234 903 376 4645</span>
-          </a>
-        </div>
-      </div>
-      <header
-        ref={headerRef}
-        className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' has-open-menu' : ''}`}
-      >
-        <div className="wrap">
-          <div className="nav-inner">
-            <Brand />
+    <header
+      ref={headerRef}
+      className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' has-open-menu' : ''}`}
+    >
+      <div className="wrap">
+        <div className="nav-inner">
+          <Brand />
+          <div className="nav-right-cluster">
             <nav
               ref={navRef}
               id="main-navigation"
@@ -292,6 +296,16 @@ function Header({ activeSection }) {
                   opacity: indicator.visible ? 1 : 0,
                 }}
               />
+              <a
+                href="#home"
+                className="mobile-home-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                <span className="nav-link-icon" aria-hidden="true">
+                  <Icon name="home" size={16} />
+                </span>
+                <span>Home</span>
+              </a>
               {navLinks.map(([text, id, icon]) => (
                 <a
                   key={id}
@@ -317,22 +331,14 @@ function Header({ activeSection }) {
                 </a>
               ))}
               <a
-                href="#patient-portal"
-                className={`mobile-portal-link${activeSection === 'patient-portal' ? ' is-active' : ''}`}
-                aria-current={activeSection === 'patient-portal' ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="nav-link-icon" aria-hidden="true">
-                  <Icon name="medical" size={16} />
-                </span>
-                <span>Patient portal</span>
-              </a>
-              <a
                 href="#booking"
                 className="button button-primary mobile-book"
                 onClick={() => setMenuOpen(false)}
               >
-                Book a visit <Icon name="arrow" size={16} />
+                <span>Book a visit</span>
+                <span className="btn-circle-icon" aria-hidden="true">
+                  <Icon name="diagonal" size={14} />
+                </span>
               </a>
             </nav>
             <div className="nav-actions">
@@ -347,8 +353,11 @@ function Header({ activeSection }) {
                 <Icon name="medical" size={16} />
                 <span>Patient portal</span>
               </a>
-              <a href="#booking" className="button button-primary desktop-book">
-                Book a visit <Icon name="arrow" size={15} />
+              <a href="#booking" className="button nav-book-pill desktop-book">
+                <span>Book Your Session</span>
+                <span className="btn-circle-icon" aria-hidden="true">
+                  <Icon name="diagonal" size={14} />
+                </span>
               </a>
               <button
                 ref={toggle}
@@ -364,105 +373,100 @@ function Header({ activeSection }) {
             </div>
           </div>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }
 
 function Hero({ onSelect }) {
   return (
     <section className="hero" id="home">
-      <div className="wrap hero-grid">
-                <div className="hero-copy">
-          <span className="eyebrow">
-            <span className="status-dot" />HOME VISITS IN IBADAN, LAGOS & OSOGBO
-          </span>
-          <h1>
-            Move better.
-            <br />
-            Feel stronger.
-            <br />
-            <span className="hero-highlight">Live fully.</span>
-          </h1>
-                    <p className="hero-description">
-            Personalised physiotherapy at home in Ibadan, Lagos and Osogbo, with online
-            consultations through telerehabilitation. Care built around{' '}
-            <strong>you and your everyday.</strong>
-          </p>
-          <div className="flex flex-wrap items-center gap-3 hero-buttons">
-            <a
-              href="#booking"
-              className="button button-primary"
-              onClick={() => onSelect(homeServiceName)}
-            >
-              Book a home visit <Icon name="arrow" size={18} />
-            </a>
-            <a
-              href="#booking"
-              className="button button-outline"
-              onClick={() => onSelect(teleServiceName)}
-            >
-              <Icon name="video" size={18} />
-              Book online care
-            </a>
-          </div>
-          <div className="hero-assurance">
-            <div className="assurance-item">
-              <span className="assurance-icon">
-                <Icon name="shield" size={18} />
-              </span>
-              <span>
-                Individualised care.
-                <br />
-                <strong>Every step of the way.</strong>
-              </span>
-            </div>
-            <span className="assurance-divider" aria-hidden="true" />
-            <div className="assurance-item assurance-location">
-              <span className="assurance-icon">
-                <Icon name="pin" size={17} />
-              </span>
-              <span>
-                Home & online visits
-                <br />
-                <strong>Ibadan, Lagos & Osogbo</strong>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="hero-visual">
-          <img
-            className="hero-photo"
-            src={`${import.meta.env.BASE_URL}images/physiotherapy-rehabilitation.jpg`}
-            alt="Physiotherapist supporting a patient's knee during muscle and joint rehabilitation"
-            width="1122"
-            height="1402"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="visual-caption">
-            <span className="status-dot" />
-            MOVEMENT · RECOVERY · WELLBEING
-          </div>
-          <div className="care-note">
-            <span className="care-note-icon">
-              <Icon name="heart" size={22} />
-            </span>
-            <div>
-              <strong>Your pace. Your progress.</strong>
-              <span>A recovery plan, made for you.</span>
-            </div>
-            <span className="care-note-plus" aria-hidden="true">
-              +
-            </span>
-          </div>
-        </div>
+      <div className="hero-backdrop" aria-hidden="true">
+        <img
+          className="hero-photo"
+          src={`${import.meta.env.BASE_URL}images/back-pain-treatment.jpg`}
+          alt=""
+          width="960"
+          height="720"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
-      <div className="hero-bottom wrap">
-        <span>Care you can feel. Progress you can build on.</span>
-        <a href="#services">
-          Explore our approach <Icon name="down" size={16} />
-        </a>
+      <div className="wrap hero-stage">
+        <div className="hero-main">
+          <div className="hero-copy">
+            <h1>
+              Move better.
+              <br />
+              Feel stronger.{' '}
+              <span className="hero-highlight">Live fully.</span>
+            </h1>
+            <p className="hero-description">
+              Personalised physiotherapy at home in Ibadan, Lagos and Osogbo, with
+              online consultations through telerehabilitation. Care built around{' '}
+              <strong>you and your everyday.</strong>
+            </p>
+            <div className="flex flex-wrap items-center gap-3 hero-buttons">
+              <a
+                href="#booking"
+                className="button button-hero-white"
+                onClick={() => onSelect(homeServiceName)}
+              >
+                Book a home visit
+              </a>
+              <a
+                href="#booking"
+                className="button button-hero-glass"
+                onClick={() => onSelect(teleServiceName)}
+              >
+                <span>Book online care</span>
+                <span className="btn-circle-icon" aria-hidden="true">
+                  <Icon name="diagonal" size={14} />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="hero-footer-row">
+          <div className="hero-trust">
+            <div className="hero-trust-badges" aria-hidden="true">
+              <span>
+                <Icon name="home" size={16} />
+              </span>
+              <span>
+                <Icon name="video" size={16} />
+              </span>
+              <span>
+                <Icon name="shield" size={16} />
+              </span>
+            </div>
+            <div>
+              <strong>Ibadan, Lagos & Osogbo</strong>
+              <span>Home Visits &amp; Telerehabilitation · +234 903 376 4645</span>
+            </div>
+          </div>
+          <a
+            href="#services"
+            className="care-note"
+            aria-label="Explore home-based physiotherapy and services"
+          >
+            <img
+              className="care-note-thumb"
+              src={`${import.meta.env.BASE_URL}images/home-based-physiotherapy.jpg`}
+              alt="Physiotherapist guiding a patient during a home visit"
+              width="960"
+              height="720"
+              decoding="async"
+            />
+            <div className="care-note-copy">
+              <strong>Your pace. Your progress.</strong>
+              <span>
+                A personalised physiotherapy experience built around your body,
+                goals, and everyday life.
+              </span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
   );
