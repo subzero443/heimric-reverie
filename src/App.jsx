@@ -33,6 +33,7 @@ const services = [
     imageAlt:
       'Patient following a physiotherapist’s gentle movement guidance over a video call from home',
     icon: 'video',
+    spotlight: true,
     label: 'PERSONALISED CARE, ONLINE',
     description:
       'Online physiotherapy consultations, guided movement, and follow-up support from the comfort of your home.',
@@ -162,9 +163,16 @@ function Brand({ footer = false }) {
   );
 }
 
-function Header() {
+function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggle = useRef(null);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const escape = (event) => {
@@ -195,19 +203,20 @@ function Header() {
   ];
   return (
     <>
-            <div className="topbar">
-        <div className="wrap flex items-center justify-between gap-4">
-          <span className="flex items-center gap-2">
+      <div className="topbar">
+        <div className="wrap topbar-inner">
+          <span className="topbar-item">
+            <span className="topbar-dot" aria-hidden="true" />
             <Icon name="pin" size={13} />
-            Ibadan, Lagos & Osogbo · Online care
+            <span>Ibadan, Lagos & Osogbo · Online care</span>
           </span>
-          <a href="tel:+2349033764645" className="flex items-center gap-2">
+          <a href="tel:+2349033764645" className="topbar-link">
             <Icon name="phone" size={13} />
             <span>+234 903 376 4645</span>
           </a>
         </div>
       </div>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="wrap nav-inner">
           <Brand />
           <nav
@@ -216,7 +225,13 @@ function Header() {
             aria-label="Main navigation"
           >
             {links.map(([text, id]) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+              <a
+                key={id}
+                href={`#${id}`}
+                className={activeSection === id ? 'is-active' : undefined}
+                aria-current={activeSection === id ? 'page' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
                 {text}
               </a>
             ))}
@@ -229,7 +244,16 @@ function Header() {
             </a>
           </nav>
           <div className="nav-actions">
-            <a href="#patient-portal" className="patient-nav-link" aria-label="Patient portal" title="Patient portal" onClick={() => setMenuOpen(false)}><Icon name="medical" size={18} /><span>Patient portal</span></a>
+            <a
+              href="#patient-portal"
+              className="patient-nav-link"
+              aria-label="Patient portal"
+              title="Patient portal"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Icon name="medical" size={17} />
+              <span>Patient portal</span>
+            </a>
             <a href="#booking" className="button button-primary desktop-book">
               Book a visit <Icon name="arrow" size={16} />
             </a>
@@ -242,7 +266,7 @@ function Header() {
               aria-controls="main-navigation"
               aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
             >
-              <Icon name={menuOpen ? 'close' : 'menu'} size={23} />
+              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
             </button>
           </div>
         </div>
@@ -289,19 +313,27 @@ function Hero({ onSelect }) {
             </a>
           </div>
           <div className="hero-assurance">
-            <span className="assurance-icon">
-              <Icon name="shield" size={19} />
-            </span>
-            <span>
-              Individualised care.
-              <br />
-              <strong>Every step of the way.</strong>
-            </span>
-            <span className="assurance-divider" />
-                        <span className="assurance-location">
-              <Icon name="pin" size={17} />
-              Ibadan, Lagos & Osogbo
-            </span>
+            <div className="assurance-item">
+              <span className="assurance-icon">
+                <Icon name="shield" size={18} />
+              </span>
+              <span>
+                Individualised care.
+                <br />
+                <strong>Every step of the way.</strong>
+              </span>
+            </div>
+            <span className="assurance-divider" aria-hidden="true" />
+            <div className="assurance-item assurance-location">
+              <span className="assurance-icon">
+                <Icon name="pin" size={17} />
+              </span>
+              <span>
+                Home & online visits
+                <br />
+                <strong>Ibadan, Lagos & Osogbo</strong>
+              </span>
+            </div>
           </div>
         </div>
         <div className="hero-visual">
@@ -314,9 +346,13 @@ function Hero({ onSelect }) {
             fetchPriority="high"
             decoding="async"
           />
+          <div className="visual-caption">
+            <span className="status-dot" />
+            MOVEMENT · RECOVERY · WELLBEING
+          </div>
           <div className="care-note">
             <span className="care-note-icon">
-              <Icon name="heart" size={24} />
+              <Icon name="heart" size={22} />
             </span>
             <div>
               <strong>Your pace. Your progress.</strong>
@@ -325,10 +361,6 @@ function Hero({ onSelect }) {
             <span className="care-note-plus" aria-hidden="true">
               +
             </span>
-          </div>
-          <div className="visual-caption">
-            <span className="status-dot" />
-            MOVEMENT · RECOVERY · WELLBEING
           </div>
         </div>
       </div>
@@ -400,7 +432,7 @@ function Services({ onSelect }) {
         <div className="service-grid grid sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
             <article
-              className={`service-card${service.featured ? ' service-card-featured' : ''}`}
+              className={`service-card${service.featured ? ' service-card-featured' : ''}${service.spotlight ? ' service-card-spotlight' : ''}`}
               key={service.name}
             >
               <div className="service-media">
@@ -414,7 +446,7 @@ function Services({ onSelect }) {
                   decoding="async"
                 />
                 <span className="service-icon">
-                  <Icon name={service.icon} size={29} />
+                  <Icon name={service.icon} size={24} />
                 </span>
                 <span className="service-number">
                   {String(index + 1).padStart(2, '0')}
@@ -424,10 +456,16 @@ function Services({ onSelect }) {
                 <span className="service-label">{service.label}</span>
                 <h3>{service.name}</h3>
                 <p>{service.description}</p>
-                                {service.featured && (
+                {service.featured && (
                   <p className="service-home-note">
-                    Home visits in Ibadan, Lagos and Osogbo. Request a date and we’ll confirm
-                    availability.
+                    Home visits in Ibadan, Lagos and Osogbo. Request a date and
+                    we’ll confirm availability.
+                  </p>
+                )}
+                {service.spotlight && (
+                  <p className="service-home-note">
+                    Connect from anywhere via secure video consultation, with
+                    personalised exercise guidance and follow-up support.
                   </p>
                 )}
                 <a
@@ -438,9 +476,11 @@ function Services({ onSelect }) {
                 >
                   {service.featured
                     ? 'Arrange a home visit'
-                    : 'Let’s take the first step'}{' '}
+                    : service.spotlight
+                      ? 'Book an online session'
+                      : 'Let’s take the first step'}{' '}
                   <span>
-                    <Icon name="arrow" size={18} />
+                    <Icon name="arrow" size={17} />
                   </span>
                 </a>
               </div>
@@ -448,13 +488,26 @@ function Services({ onSelect }) {
           ))}
         </div>
         <div className="services-help">
-          <Icon name="chat" size={18} />
-          <p>
-            Not sure where to start?{' '}
-            <a href={directChat} target="_blank" rel="noopener noreferrer">
-              Let’s work it out together <Icon name="diagonal" size={14} />
-            </a>
-          </p>
+          <div className="services-help-copy">
+            <span className="services-help-icon">
+              <Icon name="chat" size={20} />
+            </span>
+            <div>
+              <strong>Not sure which service fits your needs?</strong>
+              <p>
+                Tell us how you’re feeling and we’ll guide you to the right
+                starting point.
+              </p>
+            </div>
+          </div>
+          <a
+            href={directChat}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button button-outline"
+          >
+            Let’s work it out together <Icon name="diagonal" size={15} />
+          </a>
         </div>
       </div>
     </section>
@@ -502,10 +555,12 @@ function About() {
             <br />
             Because it is.
           </p>
-          <h3>Ibitoye Henry Babatunde</h3>
-          <span className="practitioner-title">
-            Physiotherapist · {clinicName}
-          </span>
+          <div className="practitioner-card">
+            <h3>Ibitoye Henry Babatunde</h3>
+            <span className="practitioner-title">
+              Physiotherapist · {clinicName}
+            </span>
+          </div>
           <p>
             With experience in musculoskeletal and neurological rehabilitation,
             Henry brings a patient-centred approach to helping you move forward.
@@ -514,12 +569,18 @@ function About() {
             At {clinicName}, we take time to understand your everyday
             challenges and build a treatment plan around what matters to you.
           </p>
-          <div className="about-tags flex flex-wrap gap-2">
-            <span>Musculoskeletal rehabilitation</span>
-            <span>Neurological rehabilitation</span>
+          <div className="about-tags flex flex-wrap gap-2.5">
+            <span>
+              <Icon name="check" size={14} />
+              Musculoskeletal rehabilitation
+            </span>
+            <span>
+              <Icon name="check" size={14} />
+              Neurological rehabilitation
+            </span>
           </div>
-          <a href="#booking" className="text-link">
-            Meet us. Start your journey. <Icon name="arrow" size={19} />
+          <a href="#booking" className="button button-primary about-cta">
+            Meet us. Start your journey. <Icon name="arrow" size={17} />
           </a>
         </div>
       </div>
@@ -548,12 +609,12 @@ function Process() {
           <h2>A clearer path to feeling better.</h2>
           <p>From our first hello to your next milestone, we’re with you.</p>
         </div>
-        <ol className="process-grid grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="process-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([name, description], index) => (
-            <li key={name}>
+            <li className="process-card" key={name}>
               <div className="step-top">
                 <span className="step-number">0{index + 1}</span>
-                <span className="step-line" />
+                <span className="step-line" aria-hidden="true" />
               </div>
               <h3>{name}</h3>
               <p>{description}</p>
@@ -640,7 +701,7 @@ function Booking({ service, onServiceChange }) {
   }
   return (
     <section className="section booking-section" id="booking">
-      <div className="wrap booking-grid grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+      <div className="wrap booking-grid grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
         <div className="booking-copy">
           <span className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
                     <h2>
@@ -1000,7 +1061,38 @@ const sectionNames = {
 
 export default function App() {
   const [service, setService] = useState(homeServiceName);
+  const [activeSection, setActiveSection] = useState('home');
   const sectionAnimation = useRef(null);
+
+  useEffect(() => {
+    const ids = [
+      'home',
+      'services',
+      'about',
+      'process',
+      'faq',
+      'exercise-library',
+      'patient-portal',
+      'booking',
+    ];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!elements.length || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-28% 0px -58% 0px', threshold: [0, 0.2, 0.5] },
+    );
+    for (const element of elements) observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const startSection = useCallback((id, updateHistory = true) => {
     const target = document.getElementById(id);
@@ -1072,7 +1164,7 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header />
+      <Header activeSection={activeSection} />
       <main id="main" tabIndex={-1}>
         <Hero onSelect={setService} />
         <Benefits />

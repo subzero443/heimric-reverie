@@ -109,13 +109,16 @@ export default function ExerciseLibrary() {
           </div>
           <div className="field library-search">
             <label htmlFor="exercise-search">Find an exercise</label>
-            <input
-              id="exercise-search"
-              type="search"
-              placeholder="Try knee, balance or ankle…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
+            <div className="search-input-wrap">
+              <Icon name="search" size={17} className="search-input-icon" />
+              <input
+                id="exercise-search"
+                type="search"
+                placeholder="Try knee, balance or ankle…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
           </div>
         </div>
         <p className="library-count" role="status">

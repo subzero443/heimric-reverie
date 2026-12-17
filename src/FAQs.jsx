@@ -77,8 +77,10 @@ export default function FAQs({ chatUrl }) {
                 <span className="faq-number">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span>{question}</span>
-                <Icon name="down" size={18} />
+                <span className="faq-question">{question}</span>
+                <span className="faq-chevron" aria-hidden="true">
+                  <Icon name="down" size={17} />
+                </span>
               </summary>
               <p>{answer}</p>
             </details>
