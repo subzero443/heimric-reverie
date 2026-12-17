@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BrandMark, Icon } from './Icons.jsx';
 import FAQs from './FAQs.jsx';
 import ExerciseLibrary from './ExerciseLibrary.jsx';
@@ -163,16 +163,70 @@ function Brand({ footer = false }) {
   );
 }
 
+const navLinks = [
+  ['Home', 'home', 'home'],
+  ['About us', 'about', 'heart'],
+  ['Our services', 'services', 'movement'],
+  ['Our process', 'process', 'shield'],
+  ['Exercises', 'exercise-library', 'clock'],
+  ['FAQs', 'faq', 'chat'],
+];
+
 function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredId, setHoveredId] = useState(null);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
+  const headerRef = useRef(null);
+  const navRef = useRef(null);
+  const linkRefs = useRef({});
   const toggle = useRef(null);
+
+  const highlightId = hoveredId ?? activeSection;
+
+  const measureIndicator = useCallback(() => {
+    const navEl = navRef.current;
+    const targetEl = highlightId ? linkRefs.current[highlightId] : null;
+    if (!navEl || !targetEl || window.innerWidth < 1024) {
+      setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      return;
+    }
+    const left = targetEl.offsetLeft;
+    const width = targetEl.offsetWidth;
+    setIndicator((prev) =>
+      prev.left === left && prev.width === width && prev.visible
+        ? prev
+        : { left, width, visible: true },
+    );
+  }, [highlightId]);
+
+  useLayoutEffect(() => {
+    measureIndicator();
+  }, [measureIndicator]);
+
+  useEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl) return;
+    window.addEventListener('resize', measureIndicator);
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measureIndicator);
+      ro.observe(navEl);
+    }
+    document.fonts?.ready?.then(measureIndicator);
+    return () => {
+      window.removeEventListener('resize', measureIndicator);
+      ro?.disconnect();
+    };
+  }, [measureIndicator]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
   useEffect(() => {
     if (!menuOpen) return;
     const escape = (event) => {
@@ -181,26 +235,25 @@ function Header({ activeSection }) {
         toggle.current?.focus();
       }
     };
+    const outside = (event) => {
+      if (!headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
     const wideScreen = window.matchMedia('(min-width: 1024px)');
     const closeOnResize = () => {
       if (wideScreen.matches) setMenuOpen(false);
     };
     document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', outside);
     wideScreen.addEventListener('change', closeOnResize);
     return () => {
       document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', outside);
       wideScreen.removeEventListener('change', closeOnResize);
     };
   }, [menuOpen]);
-  const links = [
-    ['Home', 'home'],
-    ['About us', 'about'],
-    ['Our services', 'services'],
-    ['Our process', 'process'],
-    ['Exercises', 'exercise-library'],
-    ['FAQs', 'faq'],
-    ['Patient portal', 'patient-portal'],
-  ];
+
   return (
     <>
       <div className="topbar">
@@ -216,58 +269,99 @@ function Header({ activeSection }) {
           </a>
         </div>
       </div>
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="wrap nav-inner">
-          <Brand />
-          <nav
-            id="main-navigation"
-            className={`nav-links ${menuOpen ? 'nav-open' : ''}`}
-            aria-label="Main navigation"
-          >
-            {links.map(([text, id]) => (
+      <header
+        ref={headerRef}
+        className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' has-open-menu' : ''}`}
+      >
+        <div className="wrap">
+          <div className="nav-inner">
+            <Brand />
+            <nav
+              ref={navRef}
+              id="main-navigation"
+              className={`nav-links${menuOpen ? ' nav-open' : ''}`}
+              aria-label="Main navigation"
+              onMouseLeave={() => setHoveredId(null)}
+            >
+              <span
+                className="nav-indicator"
+                aria-hidden="true"
+                style={{
+                  transform: `translate3d(${indicator.left}px, 0, 0)`,
+                  width: `${indicator.width}px`,
+                  opacity: indicator.visible ? 1 : 0,
+                }}
+              />
+              {navLinks.map(([text, id, icon]) => (
+                <a
+                  key={id}
+                  ref={(node) => {
+                    if (node) linkRefs.current[id] = node;
+                    else delete linkRefs.current[id];
+                  }}
+                  href={`#${id}`}
+                  className={activeSection === id ? 'is-active' : undefined}
+                  aria-current={activeSection === id ? 'page' : undefined}
+                  onMouseEnter={() => setHoveredId(id)}
+                  onFocus={() => setHoveredId(id)}
+                  onBlur={() => setHoveredId(null)}
+                  onClick={() => {
+                    setHoveredId(null);
+                    setMenuOpen(false);
+                  }}
+                >
+                  <span className="nav-link-icon" aria-hidden="true">
+                    <Icon name={icon} size={16} />
+                  </span>
+                  <span>{text}</span>
+                </a>
+              ))}
               <a
-                key={id}
-                href={`#${id}`}
-                className={activeSection === id ? 'is-active' : undefined}
-                aria-current={activeSection === id ? 'page' : undefined}
+                href="#patient-portal"
+                className={`mobile-portal-link${activeSection === 'patient-portal' ? ' is-active' : ''}`}
+                aria-current={activeSection === 'patient-portal' ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                {text}
+                <span className="nav-link-icon" aria-hidden="true">
+                  <Icon name="medical" size={16} />
+                </span>
+                <span>Patient portal</span>
               </a>
-            ))}
-            <a
-              href="#booking"
-              className="button button-primary mobile-book"
-              onClick={() => setMenuOpen(false)}
-            >
-              Book a visit <Icon name="arrow" size={16} />
-            </a>
-          </nav>
-          <div className="nav-actions">
-            <a
-              href="#patient-portal"
-              className="patient-nav-link"
-              aria-label="Patient portal"
-              title="Patient portal"
-              onClick={() => setMenuOpen(false)}
-            >
-              <Icon name="medical" size={17} />
-              <span>Patient portal</span>
-            </a>
-            <a href="#booking" className="button button-primary desktop-book">
-              Book a visit <Icon name="arrow" size={16} />
-            </a>
-            <button
-              ref={toggle}
-              className="menu-toggle"
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-expanded={menuOpen}
-              aria-controls="main-navigation"
-              aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-            >
-              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
-            </button>
+              <a
+                href="#booking"
+                className="button button-primary mobile-book"
+                onClick={() => setMenuOpen(false)}
+              >
+                Book a visit <Icon name="arrow" size={16} />
+              </a>
+            </nav>
+            <div className="nav-actions">
+              <a
+                href="#patient-portal"
+                className={`patient-nav-link${activeSection === 'patient-portal' ? ' is-active' : ''}`}
+                aria-label="Patient portal"
+                title="Patient portal"
+                aria-current={activeSection === 'patient-portal' ? 'page' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                <Icon name="medical" size={16} />
+                <span>Patient portal</span>
+              </a>
+              <a href="#booking" className="button button-primary desktop-book">
+                Book a visit <Icon name="arrow" size={15} />
+              </a>
+              <button
+                ref={toggle}
+                className="menu-toggle"
+                type="button"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-expanded={menuOpen}
+                aria-controls="main-navigation"
+                aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+              >
+                <Icon name={menuOpen ? 'close' : 'menu'} size={21} />
+              </button>
+            </div>
           </div>
         </div>
       </header>
