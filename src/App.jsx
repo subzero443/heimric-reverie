@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BrandMark, Icon } from './Icons.jsx';
 import FAQs from './FAQs.jsx';
-import ExerciseLibrary from './ExerciseLibrary.jsx';
 import PatientPortal from './PatientPortal.jsx';
 import Testimonials from './Testimonials.jsx';
 import {
@@ -18,115 +17,71 @@ const directChat = `${whatsapp}?text=${encodeURIComponent(`Hello ${clinicName}, 
 const services = [
   {
     name: homeServiceName,
-    image: 'home-based-physiotherapy.jpg',
-    imageAlt:
-      'Physiotherapist guiding an older patient through a gentle leg exercise on her sofa during a home visit',
     icon: 'home',
     featured: true,
     label: 'OUR PRIORITY · CARE AT HOME',
     description:
-      'Personalised physiotherapy in the comfort of your home, with assessment, guided exercises, and a recovery plan built around your daily routine.',
+      'Personalised physiotherapy in the comfort of your home in Ibadan, Lagos and Osogbo.',
   },
   {
     name: teleServiceName,
-    image: 'telerehabilitation.jpg',
-    imageAlt:
-      'Patient following a physiotherapist’s gentle movement guidance over a video call from home',
     icon: 'video',
-    spotlight: true,
-    label: 'PERSONALISED CARE, ONLINE',
     description:
-      'Online physiotherapy consultations, guided movement, and follow-up support from the comfort of your home.',
+      'Online video consultations, guided movement, and follow-up support from home.',
   },
   {
     name: 'Stroke Rehabilitation',
-    image: 'stroke-rehabilitation.jpg',
-    imageAlt:
-      'Physiotherapist guiding an older patient through supported walking between parallel bars after a stroke',
     icon: 'brain',
-    label: 'REBUILD INDEPENDENCE',
     description:
-      'Step-by-step support for movement, balance, and everyday function after a stroke.',
+      'Step-by-step support for movement, balance, and everyday independence after a stroke.',
   },
   {
     name: 'Back Pain Treatment',
-    image: 'back-pain-treatment.jpg',
-    imageAlt:
-      "Physiotherapist assessing a seated patient's lower back during a back pain consultation",
     icon: 'spine',
-    label: 'FIND YOUR COMFORT',
     description:
-      'A thoughtful assessment and targeted therapy built around your back and movement needs.',
+      'Targeted assessment and hands-on therapy built around your spine and movement.',
   },
   {
     name: 'Sports Injury Rehab',
-    image: 'sports-injury-rehab.jpg',
-    imageAlt:
-      'Physiotherapist coaching an athlete through a controlled resistance-band exercise for sports injury rehabilitation',
     icon: 'movement',
-    label: 'RETURN WITH CONFIDENCE',
     description:
-      'Progressive rehabilitation to support your return to the activities you enjoy.',
+      'Progressive rehabilitation to help you return safely to sport and daily activity.',
   },
   {
     name: 'Post-Surgical Rehab',
-    image: 'post-surgical-rehab.jpg',
-    imageAlt:
-      'Physiotherapist supporting a patient wearing a knee brace during gentle rehabilitation after surgery',
     icon: 'medical',
-    label: 'SUPPORT YOUR RECOVERY',
     description:
-      'Guided movement and a personalised plan for the next stage of your recovery after surgery.',
+      'Guided recovery and strength restoration tailored to your stage after surgery.',
   },
   {
     name: 'Neck & Shoulder Pain',
-    image: 'neck-shoulder-pain.jpg',
-    imageAlt:
-      "Physiotherapist gently assessing a seated patient's shoulder movement during a neck and shoulder consultation",
     icon: 'spine',
-    label: 'MOVE WITH GREATER EASE',
     description:
-      'Targeted assessment, gentle exercises, and practical advice for neck and shoulder discomfort.',
+      'Focused relief, mobility work, and practical guidance for neck and shoulder strain.',
   },
   {
     name: 'Arthritis & Joint Care',
-    image: 'arthritis-joint-care.jpg',
-    imageAlt:
-      'Physiotherapist guiding an older patient through a gentle hand exercise with a soft therapy ball',
     icon: 'medical',
-    label: 'KEEP EVERYDAY WITHIN REACH',
     description:
-      'Personalised movement and strengthening to support joint comfort and everyday activities.',
+      'Gentle strengthening and joint-friendly movement to ease everyday stiffness.',
   },
   {
     name: 'Paediatric Physiotherapy',
-    image: 'paediatric-physiotherapy.jpg',
-    imageAlt:
-      'Physiotherapist helping a child practise balance and coordination on low colourful stepping pads',
     icon: 'heart',
-    label: 'SMALL STEPS. GROWING CONFIDENCE.',
     description:
-      'Play-based movement sessions to help children develop strength, coordination, and confidence.',
+      'Play-based sessions helping children build coordination, balance, and confidence.',
   },
   {
     name: 'Balance & Mobility Training',
-    image: 'balance-mobility-training.jpg',
-    imageAlt:
-      'Physiotherapist supporting an older patient practising a standing balance exercise on a low foam pad',
     icon: 'movement',
-    label: 'FEEL STEADIER ON YOUR FEET',
     description:
-      'Guided balance and walking exercises to build stability and confidence in everyday movement.',
+      'Guided stability and walking training to feel steadier on your feet every day.',
   },
   {
     name: 'Neuro-Oncology Rehabilitation',
-    image: 'neuro-oncology-rehabilitation.jpg',
-    imageAlt:
-      'Physiotherapist guiding a seated patient through a gentle reaching and coordination exercise during neuro-oncology rehabilitation',
     icon: 'brain',
-    label: 'SUPPORT FOR EVERYDAY MOVEMENT',
     description:
-      'Personalised support for movement, balance, and strength during and after treatment for brain or spinal cord tumours.',
+      'Supportive care for strength, balance, and mobility during and after tumour treatment.',
   },
 ];
 
@@ -183,8 +138,6 @@ function Brand({ footer = false }) {
 const navLinks = [
   ['About us', 'about', 'heart'],
   ['Services', 'services', 'movement'],
-  ['Process', 'process', 'shield'],
-  ['Exercises', 'exercise-library', 'clock'],
   ['FAQs', 'faq', 'chat'],
   ['Patient portal', 'patient-portal', 'medical'],
 ];
@@ -510,6 +463,8 @@ function Benefits() {
 }
 
 function Services({ onSelect }) {
+  const priorityService = services[0];
+  const specializedServices = services.slice(1);
   return (
     <section className="section services-section" id="services">
       <div className="wrap">
@@ -523,68 +478,60 @@ function Services({ onSelect }) {
             </h2>
           </div>
           <p>
-            Our priority is care that comes to you. Explore home-based
-            physiotherapy and support for every stage of your recovery.
+            Care that comes to you. Explore home-based physiotherapy and ten
+            focused ways we support your recovery.
           </p>
         </div>
-        <div className="service-grid grid sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <article
-              className={`service-card${service.featured ? ' service-card-featured' : ''}${service.spotlight ? ' service-card-spotlight' : ''}`}
+
+        <article className="service-featured-row">
+          <div className="service-featured-meta">
+            <span className="service-row-icon">
+              <Icon name={priorityService.icon} size={22} />
+            </span>
+            <div>
+              <span className="service-label">{priorityService.label}</span>
+              <h3>{priorityService.name}</h3>
+              <p>{priorityService.description}</p>
+            </div>
+          </div>
+          <a
+            href="#booking"
+            className="button button-primary service-featured-cta"
+            onClick={() => onSelect(priorityService.name)}
+          >
+            <span>Arrange a home visit</span>
+            <Icon name="arrow" size={16} />
+          </a>
+        </article>
+
+        <div className="service-list-grid">
+          {specializedServices.map((service, index) => (
+            <a
               key={service.name}
+              href="#booking"
+              className="service-list-item"
+              onClick={() => onSelect(service.name)}
+              aria-label={`Request ${service.name}`}
             >
-              <div className="service-media">
-                <img
-                  className="service-photo"
-                  src={`${import.meta.env.BASE_URL}images/${service.image}`}
-                  alt={service.imageAlt}
-                  width="960"
-                  height="720"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="service-icon">
-                  <Icon name={service.icon} size={24} />
+              <div className="service-list-top">
+                <span className="service-row-icon">
+                  <Icon name={service.icon} size={19} />
                 </span>
-                <span className="service-number">
+                <span className="service-list-number">
                   {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
-              <div className="service-content">
-                <span className="service-label">{service.label}</span>
+              <div className="service-list-body">
                 <h3>{service.name}</h3>
                 <p>{service.description}</p>
-                {service.featured && (
-                  <p className="service-home-note">
-                    Home visits in Ibadan, Lagos and Osogbo. Request a date and
-                    we’ll confirm availability.
-                  </p>
-                )}
-                {service.spotlight && (
-                  <p className="service-home-note">
-                    Connect from anywhere via secure video consultation, with
-                    personalised exercise guidance and follow-up support.
-                  </p>
-                )}
-                <a
-                  href="#booking"
-                  className="service-link"
-                  onClick={() => onSelect(service.name)}
-                  aria-label={`Request ${service.name}`}
-                >
-                  {service.featured
-                    ? 'Arrange a home visit'
-                    : service.spotlight
-                      ? 'Book an online session'
-                      : 'Let’s take the first step'}{' '}
-                  <span>
-                    <Icon name="arrow" size={17} />
-                  </span>
-                </a>
               </div>
-            </article>
+              <span className="service-list-arrow" aria-hidden="true">
+                <Icon name="arrow" size={16} />
+              </span>
+            </a>
           ))}
         </div>
+
         <div className="services-help">
           <div className="services-help-copy">
             <span className="services-help-icon">
@@ -681,44 +628,6 @@ function About() {
             Meet us. Start your journey. <Icon name="arrow" size={17} />
           </a>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Process() {
-  const steps = [
-    [
-      'Let’s connect',
-      'Pick a preferred date and send your appointment request.',
-    ],
-    [
-      'We listen & assess',
-      'Talk through your needs, movement, and goals with your physiotherapist.',
-    ],
-    ['Make a plan', 'Work together on a rehabilitation plan tailored to you.'],
-    ['Move forward', 'Build on your progress, with support along the way.'],
-  ];
-  return (
-    <section className="section process-section" id="process">
-      <div className="wrap">
-        <div className="section-heading centered">
-          <span className="eyebrow">NO GUESSWORK. JUST THE NEXT STEP.</span>
-          <h2>A clearer path to feeling better.</h2>
-          <p>From our first hello to your next milestone, we’re with you.</p>
-        </div>
-        <ol className="process-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(([name, description], index) => (
-            <li className="process-card" key={name}>
-              <div className="step-top">
-                <span className="step-number">0{index + 1}</span>
-                <span className="step-line" aria-hidden="true" />
-              </div>
-              <h3>{name}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
@@ -1059,7 +968,6 @@ function Footer() {
   const footerLinks = [
     ['Our services', 'services'],
     ['About us', 'about'],
-    ['Exercises', 'exercise-library'],
     ['FAQs', 'faq'],
     ['Patient portal', 'patient-portal'],
     ['Book a visit', 'booking'],
@@ -1093,7 +1001,7 @@ function Footer() {
           </a>
 
           <a
-            href="mailto:HeimricReverie@gmail.com"
+            href="mailto:heimricreverieng@gmail.com"
             className="footer-contact-card"
           >
             <span className="footer-contact-icon">
@@ -1101,7 +1009,7 @@ function Footer() {
             </span>
             <span className="footer-contact-meta">
               <small>EMAIL US</small>
-              <strong>HeimricReverie@gmail.com</strong>
+              <strong>heimricreverieng@gmail.com</strong>
             </span>
             <Icon name="diagonal" size={15} className="footer-contact-arrow" />
           </a>
@@ -1149,9 +1057,7 @@ const sectionNames = {
   home: 'Home',
   about: 'About us',
   services: 'Our services',
-  process: 'Our process',
   faq: 'FAQs',
-  'exercise-library': 'Exercise library',
   'patient-portal': 'Patient portal',
   testimonials: 'Patient experiences',
   booking: 'Book a visit',
@@ -1167,9 +1073,7 @@ export default function App() {
       'home',
       'services',
       'about',
-      'process',
       'faq',
-      'exercise-library',
       'patient-portal',
       'booking',
     ];
@@ -1268,9 +1172,7 @@ export default function App() {
         <Benefits />
         <Services onSelect={setService} />
         <About />
-        <Process />
         <FAQs chatUrl={directChat} />
-        <ExerciseLibrary />
         <Testimonials />
         <PatientPortal />
         <Booking service={service} onServiceChange={setService} />
